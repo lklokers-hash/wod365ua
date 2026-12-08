@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;700&family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>document.documentElement.classList.add("ua")</script>
-<script src="sync.js?v=62"></script>
+<script src="sync.js?v=63"></script>
 <script>try{if(localStorage.getItem("wod-simple")!=="0")document.documentElement.classList.add("simple")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
 /* Layout: тёмная «шапка зала» с полосой блинов, ниже рабочая зона; цвета групп мышц = цвета бамперных блинов */
@@ -1332,7 +1332,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   Object.assign(NAMES,{today:'Сегодня',catalog:'Комплексы',history:'Журнал тренировок',onb:'Начало'});
   const KZI={"today": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/>", "dumbbell": "<path d=\"M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11\"/>", "abs": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"3\"/><path d=\"M7 9h10M7 15h10M12 3v18\"/>", "medal": "<circle cx=\"12\" cy=\"15\" r=\"5\"/><path d=\"M8.5 11.5 6 3h4l2 5 2-5h4l-2.5 8.5\"/>", "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "check": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5\"/>", "chart": "<path d=\"M3 21h18M7 17v-6M12 17V7M17 17v-9\"/>", "star": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>", "book": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19\"/>", "timer": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/>", "up": "<path d=\"M4 18l6-6 4 4 6-8M15 8h5v5\"/>", "body": "<circle cx=\"12\" cy=\"4.5\" r=\"2\"/><path d=\"M5 9h14M12 9v6M9 21l3-6 3 6\"/>", "note": "<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "bookmark": "<path d=\"M6 3h12v18l-6-4-6 4z\"/>", "copy": "<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3\"/>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1\"/>"};const a=([k,t,i])=>`<button type="button" class="kz-a" data-kz="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${KZI[i]||''}</svg>${t}</button>`;
   const side=document.createElement('nav');side.className='kz-side';side.setAttribute('aria-label','Разделы');
-  side.innerHTML=`<a class="kz-brand" href="#day" data-kz="day"><i aria-hidden="true">365</i><span><b>WOD 365</b><small>дневник тренировок</small></span></a>`+
+  side.innerHTML=`<a class="kz-brand" href="#day" data-kz="day"><i aria-hidden="true">365</i><span><b class="kz-url">wod365ua.netlify.app</b><small>сайт WOD 365</small></span></a><button type="button" class="kz-copy" data-kzcopy>⧉ Скопировать ссылку для друзей</button>`+
     NAV.map(([g,items])=>`<p class="kz-g">${g}</p>`+items.map(a).join('')).join('')+
     `<details class="kz-more"><summary>Ещё</summary>${MORE.map(a).join('')}</details><button type="button" class="kz-a" data-lvsrc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Скачать приложение файлом</button>`;
   const top=document.createElement('div');top.className='kz-top';
@@ -5526,6 +5526,6 @@ show(location.hash.slice(1)||UI.start||'today');
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
-<link rel="stylesheet" href="ua.css?v=62">
+<link rel="stylesheet" href="ua.css?v=63">
 <script src="health.js?v=62"></script>
 </body></html>

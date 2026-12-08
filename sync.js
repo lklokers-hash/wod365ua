@@ -159,3 +159,7 @@ function sideBtn(){if(!CONFIGURED)return;var more=document.querySelector('.kz-si
 document.addEventListener('DOMContentLoaded',function(){addCss();setTimeout(sideBtn,0);setTimeout(sideBtn,1500)});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-sbopen]'))openAcc()});
 })();
+/* копирование общей ссылки на сайт из бокового меню */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzcopy]');if(!b)return;var L='https://wod365ua.netlify.app';
+  function ok(){var t=b.textContent;b.textContent='✓ Скопировано';setTimeout(function(){b.textContent=t},1600)}
+  if(navigator.clipboard)navigator.clipboard.writeText(L).then(ok,function(){prompt&&0;b.textContent=L});else b.textContent=L});
