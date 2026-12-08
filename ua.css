@@ -1,0 +1,79 @@
+/* WOD 365 · BLACKOUT — тема в духе спортивной экипировки: чёрное, белое, один красный.
+   Пластины-«бронь» со срезанным углом, узкий тяжёлый шрифт капсом, линия пульса как разделитель. */
+html.ua.ua.ua.ua{
+  --bg:#0A0A0B!important;--panel:#131315!important;--soft:#1B1B1E!important;--ink:#F4F4F1!important;--muted:#8F8F95!important;--line:#29292D!important;
+  --hero:#0A0A0B!important;--hero-fg:#F4F4F1!important;--hero-muted:#8F8F95!important;
+  --accent:#E41E31!important;--good:#35D07F!important;--gold:#F2C14E!important;--gold2:#F7D57E!important;
+  --legs:#4C8DFF!important;--post:#E41E31!important;--back:#35D07F!important;--chest:#F2C14E!important;--shoulders:#A88BFF!important;--arms:#FF8A3D!important;--core:#FF4FA3!important;--engine:#2ED3E6!important;
+  --f-display:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif!important;
+  --f-body:"Barlow",-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important;
+  --sh:none!important;--cut:14px;color-scheme:dark}
+html.ua.ua.ua.ua body{background:var(--bg)!important;color:var(--ink);font-family:var(--f-body)!important;letter-spacing:.005em}
+html.ua.ua.ua.ua #bgArt{opacity:.18!important;filter:grayscale(1) contrast(1.15)}
+
+/* заголовки: узкий тяжёлый капс */
+html.ua.ua.ua.ua h1,html.ua.ua.ua.ua h2,html.ua.ua.ua.ua h3,html.ua.ua.ua.ua .lv-h1,html.ua.ua.ua.ua .lv-h2,html.ua.ua.ua.ua .lv-h3,html.ua.ua.ua.ua .lv-h3s,html.ua.ua.ua.ua #lvHead h1{font-family:var(--f-display)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.015em!important;line-height:1.02}
+html.ua.ua.ua.ua h1,html.ua.ua.ua.ua .lv-h1,html.ua.ua.ua.ua #lvHead h1{font-size:clamp(34px,6vw,56px)!important}
+html.ua.ua.ua.ua h2,html.ua.ua.ua.ua .lv-h2{font-size:clamp(22px,3.4vw,30px)!important}
+html.ua.ua.ua.ua .box>h2,html.ua.ua.ua.ua .lv-c>h2,html.ua.ua.ua.ua .lv-c>.lv-h3,html.ua.ua.ua.ua .box>.lv-h3{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='10' viewBox='0 0 160 10'%3E%3Cpath d='M0 7h52l5-6 6 9 5-7 3 4h89' fill='none' stroke='%23E41E31' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") left bottom/160px 10px no-repeat}
+html.ua.ua.ua.ua .lv-eyebrow,html.ua.ua.ua.ua .lbl,html.ua.ua.ua.ua .pro-lbl{font-family:var(--f-display)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.14em!important;color:var(--accent)!important}
+
+/* пластины-бронь: срезанный правый верхний угол */
+html.ua.ua.ua.ua .lv-c,html.ua.ua.ua.ua .box,html.ua.ua.ua.ua .card,html.ua.ua.ua.ua .fold,html.ua.ua.ua.ua .sheet,html.ua.ua.ua.ua .lv-fold,html.ua.ua.ua.ua .lv-fd{border-radius:0!important;border:1px solid var(--line)!important;background:var(--panel)!important;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+html.ua.ua.ua.ua .lv-c:hover,html.ua.ua.ua.ua .box:hover{border-color:#3A3A40!important}
+html.ua.ua.ua.ua .lv-pi,html.ua.ua.ua.ua .lv-fd>summary,html.ua.ua.ua.ua .gm-note{background:var(--soft)!important;border-radius:0!important}
+
+/* цифры — крупно и узко */
+html.ua.ua.ua.ua .num,html.ua.ua.ua.ua .lv-num,html.ua.ua.ua.ua .lv-big,html.ua.ua.ua.ua .lv-huge,html.ua.ua.ua.ua .lv-streak,html.ua.ua.ua.ua .dtiles b,html.ua.ua.ua.ua .stat b{font-family:var(--f-display)!important;font-weight:800!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+
+/* кнопки: прямоугольные, капс; главная — красная с белым */
+html.ua.ua.ua.ua .btn,html.ua.ua.ua.ua .hbtn,html.ua.ua.ua.ua .lv-b1,html.ua.ua.ua.ua .lv-b2,html.ua.ua.ua.ua .lab-b1,html.ua.ua.ua.ua button.pill{border-radius:2px!important;font-family:var(--f-display)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.06em!important}
+html.ua.ua.ua.ua .lv-b1,html.ua.ua.ua.ua .btn.hot,html.ua.ua.ua.ua .lab-b1,html.ua.ua.ua.ua .va-send{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.ua.ua.ua.ua .lv-b1:hover,html.ua.ua.ua.ua .btn.hot:hover{background:#C4152A!important}
+html.ua.ua.ua.ua .lv-b2,html.ua.ua.ua.ua .btn:not(.hot),html.ua.ua.ua.ua .hbtn{background:transparent!important;border:1px solid #3A3A40!important;color:var(--ink)!important}
+html.ua.ua.ua.ua .lv-b2:hover,html.ua.ua.ua.ua .btn:not(.hot):hover,html.ua.ua.ua.ua .hbtn:hover{border-color:var(--ink)!important}
+html.ua.ua.ua.ua .lv-chip.on,html.ua.ua.ua.ua .lv-seg button.on,html.ua.ua.ua.ua .chip.on,html.ua.ua.ua.ua .lab-chip.on,html.ua.ua.ua.ua .lab-tabs button.on,html.ua.ua.ua.ua .seg button.on{background:var(--ink)!important;color:#0A0A0B!important;border-color:var(--ink)!important}
+html.ua.ua.ua.ua .lv-chip,html.ua.ua.ua.ua .chip,html.ua.ua.ua.ua .lab-chip,html.ua.ua.ua.ua .pill,html.ua.ua.ua.ua .tag,html.ua.ua.ua.ua .spill{border-radius:2px!important}
+html.ua.ua.ua.ua input,html.ua.ua.ua.ua textarea,html.ua.ua.ua.ua select{border-radius:2px!important;background:var(--soft)!important;border-color:var(--line)!important}
+html.ua.ua.ua.ua input:focus,html.ua.ua.ua.ua textarea:focus{outline:2px solid var(--accent)!important;outline-offset:0}
+
+/* боковое меню: чёрное, активный пункт с красной планкой */
+html.ua.ua.ua.ua .kz-side{background:#050506!important;border-right:1px solid var(--line)!important}
+html.ua.ua.ua.ua .kz-brand b,html.ua.ua.ua.ua .kz-brand strong{font-family:var(--f-display)!important;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html.ua.ua.ua.ua .kz-a{border-radius:0!important;font-family:var(--f-display)!important;font-weight:600!important;font-size:16px!important;text-transform:uppercase;letter-spacing:.05em;position:relative}
+html.ua.ua.ua.ua .kz-a:hover{background:#121214!important}
+html.ua.ua.ua.ua .kz-a.on{background:linear-gradient(90deg,rgba(228,30,49,.16),transparent 70%)!important;color:#fff!important}
+html.ua.ua.ua.ua .kz-a.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--accent)}
+html.ua.ua.ua.ua .kz-g,html.ua.ua.ua.ua .kz-side .muted{font-family:var(--f-display);letter-spacing:.16em;text-transform:uppercase}
+html.ua.ua.ua.ua .kz-top{background:#050506!important;border-bottom:1px solid var(--line)!important}
+html.ua.ua.ua.ua .kz-sync{border-radius:2px!important;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em}
+
+/* чат-помощник: команда и тренер, а не пузыри */
+html.ua.ua.ua.ua .va-log{gap:12px}
+html.ua.ua.ua.ua .va-m{border-radius:0!important;max-width:92%;padding:10px 14px;font-size:15px}
+html.ua.ua.ua.ua .va-m.me{background:transparent!important;color:var(--ink)!important;border:0;border-right:3px solid var(--ink);text-align:right}
+html.ua.ua.ua.ua .va-m.me::before{content:"ТЫ";display:block;font:700 11px/1 var(--f-display);letter-spacing:.18em;color:var(--muted);margin-bottom:5px}
+html.ua.ua.ua.ua .va-m.ai{background:var(--soft)!important;border:0!important;border-left:3px solid var(--accent)!important}
+html.ua.ua.ua.ua .va-m.ai::before{content:"ТРЕНЕР";display:block;font:700 11px/1 var(--f-display);letter-spacing:.18em;color:var(--accent);margin-bottom:5px}
+html.ua.ua.ua.ua .va-in input,html.ua.ua.ua.ua .va-in textarea{border-radius:0!important}
+html.ua.ua.ua.ua .va-mic{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+html.ua.ua.ua.ua .va-mic.on{background:var(--accent)!important}
+html.ua.ua.ua.ua .va-ex .hbtn,html.ua.ua.ua.ua .va-btns .hbtn{border-radius:2px!important}
+
+/* окно синхронизации и тосты */
+html.ua.ua.ua.ua .sb-box{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);background:#111113!important}
+html.ua.ua.ua.ua .sb-box h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:26px;letter-spacing:.02em}
+html.ua.ua.ua.ua .sb-row button{border-radius:2px!important;font-family:var(--f-display)!important;text-transform:uppercase;letter-spacing:.06em}
+html.ua.ua.ua.ua .sb-row button.hot{background:var(--accent)!important;color:#fff!important}
+html.ua.ua.ua.ua .toast,html.ua.ua.ua.ua #toast{border-radius:0!important}
+
+/* полоски прогресса и бары */
+html.ua.ua.ua.ua .lv-bars i,html.ua.ua.ua.ua .bar i,html.ua.ua.ua.ua .lv-sl-bar i{border-radius:0!important}
+html.ua.ua.ua.ua ::selection{background:var(--accent);color:#fff}
+html.ua.ua.ua.ua ::-webkit-scrollbar{width:10px;height:10px}html.ua.ua.ua.ua ::-webkit-scrollbar-thumb{background:#2A2A2E}html.ua.ua.ua.ua ::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion:reduce){html.ua.ua.ua.ua *{animation:none!important;transition:none!important}}
+@media (max-width:700px){html.ua.ua.ua.ua .kz-sync{font-size:0!important;padding:0!important;width:12px!important;height:12px!important;min-height:0!important;border-radius:50%!important;background:var(--good)!important;border:0!important;letter-spacing:0}}

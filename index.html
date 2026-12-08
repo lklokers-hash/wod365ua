@@ -5,7 +5,9 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;700&family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<script src="sync.js?v=61"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>document.documentElement.classList.add("ua")</script>
+<script src="sync.js?v=62"></script>
 <script>try{if(localStorage.getItem("wod-simple")!=="0")document.documentElement.classList.add("simple")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
 /* Layout: тёмная «шапка зала» с полосой блинов, ниже рабочая зона; цвета групп мышц = цвета бамперных блинов */
@@ -1219,7 +1221,7 @@ html.lv-onbmode .kz-side,html.lv-onbmode .kz-top,html.lv-onbmode .kz-bd{display:
   <div class="hero-art" id="heroArt" aria-hidden="true"></div>
   <div class="in">
     <div class="appbar">
-      <a class="ab-logo" href="#today" aria-label="Кузня героев — на экран «Сегодня»"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="#15181E" stroke="url(#gEmb)" stroke-width="2"/><path d="M7 21.5h27.5c3.2 0 6 .9 7.5 3-1 2.6-3.6 4-7.3 4H31l-2.6 3.6V35h3.4v3.6H16.2V35h3.4v-2.9L17 28.5c-5.4 0-9-2.6-10-7z" fill="url(#gEmb)"/><path d="M23.5 7.2l6.7 6.7-2.6 2.6-6.7-6.7z" fill="url(#gEmb)"/><path d="M26.2 13.4l-8.7 8.1" stroke="url(#gEmb)" stroke-width="2.6" stroke-linecap="round"/><circle cx="36" cy="12" r="1.6" fill="#FF6A3D"/><circle cx="39.5" cy="16.5" r="1.1" fill="#FFB347"/><circle cx="33" cy="8" r="1" fill="#FFB347"/></svg></a>
+      <a class="ab-logo" href="#today" aria-label="WOD 365 — на экран «Сегодня»"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="#15181E" stroke="url(#gEmb)" stroke-width="2"/><path d="M7 21.5h27.5c3.2 0 6 .9 7.5 3-1 2.6-3.6 4-7.3 4H31l-2.6 3.6V35h3.4v3.6H16.2V35h3.4v-2.9L17 28.5c-5.4 0-9-2.6-10-7z" fill="url(#gEmb)"/><path d="M23.5 7.2l6.7 6.7-2.6 2.6-6.7-6.7z" fill="url(#gEmb)"/><path d="M26.2 13.4l-8.7 8.1" stroke="url(#gEmb)" stroke-width="2.6" stroke-linecap="round"/><circle cx="36" cy="12" r="1.6" fill="#FF6A3D"/><circle cx="39.5" cy="16.5" r="1.1" fill="#FFB347"/><circle cx="33" cy="8" r="1" fill="#FFB347"/></svg></a>
       <div class="ab-t"><h1>Кузня героев</h1><b id="abTitle">Сегодня</b></div>
       <button type="button" class="ab-mic" id="abMic" aria-label="Голосовой помощник: сказать команду"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <a class="ab-lv" id="abLv" href="#hero" aria-label="Уровень героя"></a>
@@ -3547,7 +3549,7 @@ svCount();
    ===================================================================== */
 const EMBLEM=(lv)=>`<svg viewBox="0 0 100 104" class="emb" aria-hidden="true"><path d="M50 4 L92 18 V48 C92 74 72 90 50 100 C28 90 8 74 8 48 V18 Z" fill="#14171C" stroke="url(#gEmb)" stroke-width="5"/><path d="M50 13 L83 24 V48 C83 69 67 82 50 90 C33 82 17 69 17 48 V24 Z" fill="none" stroke="#F6D27A" stroke-opacity=".25" stroke-width="1.5"/>${lv!=null?`<text x="50" y="62" text-anchor="middle" font-family="Russo One,Arial Black,sans-serif" font-size="${String(lv).length>1?30:36}" fill="url(#gEmb)">${lv}</text>`:`<path d="M38 44a12 12 0 0 1 24 0" fill="none" stroke="url(#gEmb)" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="62" r="16" fill="url(#gEmb)"/>`}</svg>`;
 const VTITLE={day:'Сегодня',cat2:'Каталог',journal:'Журнал',profile:'Профиль',onb:'Выбери программу',gym:'Качалка',sport:'Спорт',team:'Команда',diary:'Дневник',abs:'Пресс',today:'Сегодня',catalog:'Каталог',history:'История',stats:'Аналитика',home:'Для неё',saved:'Сохранённые',hero:'Герой',records:'Рекорды',muscles:'Мышцы',families:'Похожие',guide:'Конспект',cross:'cross-expert',log:'Журнал',settings:'Настройки'};
-function appTitle(v){const t=document.getElementById('abTitle');if(t)t.textContent=VTITLE[v]||'Картотека';try{document.title=(VTITLE[v]?VTITLE[v]+' · ':'')+'Кузня героев'}catch(x){}renderAbLv()}
+function appTitle(v){const t=document.getElementById('abTitle');if(t)t.textContent=VTITLE[v]||'Картотека';try{document.title=(VTITLE[v]?VTITLE[v]+' · ':'')+'WOD 365'}catch(x){}renderAbLv()}
 
 /* ---------- опыт и уровень (только по реальным отметкам) ---------- */
 const FMTX={'На время':1.15,'AMRAP (ЗКМБР)':1.2,'EMOM / Death by':1.1,'Интервалы':1.2,'Тест/максимум':1};
@@ -4941,7 +4943,7 @@ const lvFmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padS
 const lvDate=()=>{const d=new Date();const s=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});return s[0].toUpperCase()+s.slice(1)};
 /* шапка */
 function lvHead(){const el=document.getElementById('lvHead');if(!el)return;let h={L:1,xp:0,hi:100,pct:0,streak:0};try{h=heroState()}catch(x){}
-  el.innerHTML=`<div class="lv-hl"><p class="lv-eyebrow">Кузня героев · ${LVL3[LV.level]}</p><h1>Уровень ${h.L}</h1><div class="lv-xp"><i style="width:${Math.round(h.pct*100)}%"></i></div><p class="lv-sub">${Math.max(0,Math.round(h.hi-h.xp))} XP до уровня ${h.L+1}</p></div>
+  el.innerHTML=`<div class="lv-hl"><p class="lv-eyebrow">WOD 365 · ${LVL3[LV.level]}</p><h1>Уровень ${h.L}</h1><div class="lv-xp"><i style="width:${Math.round(h.pct*100)}%"></i></div><p class="lv-sub">${Math.max(0,Math.round(h.hi-h.xp))} XP до уровня ${h.L+1}</p></div>
   <div class="lv-hr"><button type="button" class="lv-mic" data-lvmic aria-label="Голосовой помощник">🎤</button><div style="text-align:right"><p class="lv-streak">${h.streak}</p><p class="lv-sub">${plural(h.streak,'день','дня','дней')} подряд</p></div></div>`;
   document.querySelectorAll('#lvNav [data-lvt]').forEach(b=>b.classList.toggle('on',b.dataset.lvt===cur));}
 /* карточка комплекса (как в образце) */
@@ -5524,4 +5526,6 @@ show(location.hash.slice(1)||UI.start||'today');
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<link rel="stylesheet" href="ua.css?v=62">
+<script src="health.js?v=62"></script>
 </body></html>
