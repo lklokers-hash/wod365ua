@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;700&family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>document.documentElement.classList.add("ua")</script>
-<script src="ai.js?v=69"></script>
+<script src="ai.js?v=70"></script>
 <script src="sync.js?v=69"></script>
 <script>try{if(localStorage.getItem("wod-simple")!=="0")document.documentElement.classList.add("simple")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
@@ -4369,10 +4369,10 @@ async function vaAI(text,bubble){
     if(VA.tools){
       try{const o={tools:vaTools().map(t=>vaBytes(t.description)>950?Object.assign({},t,{description:t.description.slice(0,440)}):t),signal:VA.ctl.signal,onText:({text})=>{bubble.textContent=lastPara(text)}};if(!VA.tiers||VA.tiers.includes(tier))o.modelTier=tier;const r=await VA.sample(turns,o);out=lastPara(r.text)}
       catch(e1){const c1=e1&&e1.code;try{logErr('Помощник: '+(c1||'?')+' · '+String(e1&&e1.message||e1).slice(0,200),'claude',true)}catch(x){}
-        if(c1==='invalid_request'||c1==='tools_unavailable'||c1==='prompt_too_large'||c1==='transform_error'||c1==='empty_completion'){VA.failTools=(VA.failTools||0)+1;if(VA.failTools>=2)VA.tools=false;bubble.textContent='Думаю…';out=await noTools()}else throw e1}}
+        if(c1==='invalid_request'||c1==='tools_unavailable'||c1==='prompt_too_large'||c1==='transform_error'||c1==='empty_completion'||c1==='model_busy'||c1==='error'){VA.failTools=(VA.failTools||0)+1;if(VA.failTools>=2)VA.tools=false;bubble.textContent='Думаю…';out=await noTools()}else throw e1}}
     else out=await noTools();
     bubble.textContent=out;VA.turns.push({role:'user',content:text},{role:'assistant',content:out});VA.turns=VA.turns.slice(-24);store.set('wod-va-turns',VA.turns);speak(out);act('ui','Голос → Claude: '+text.slice(0,80));
-  }catch(e){const code=e&&e.code;bubble.textContent=(e&&e.text?lastPara(e.text)+' ':'')+(VAERR[code]||'Не получилось ответить'+(code?' (код: '+code+')':'')+'. Попробуй ещё раз.');try{logErr('Помощник, отказ: '+(code||'?')+' · '+String(e&&e.message||e).slice(0,200),'claude',true)}catch(x){}if(code==='not_granted'||code==='sampling_disabled')VA.sample=null}
+  }catch(e){const code=e&&e.code;bubble.textContent=(e&&e.text?lastPara(e.text)+' ':'')+(VAERR[code]||'Не получилось ответить'+(code?' (код: '+code+(window.__aiLastErr?' · '+String(window.__aiLastErr).slice(0,160):'')+')':'')+'. Попробуй ещё раз.');try{logErr('Помощник, отказ: '+(code||'?')+' · '+String(e&&e.message||e).slice(0,200),'claude',true)}catch(x){}if(code==='not_granted'||code==='sampling_disabled')VA.sample=null}
   finally{VA.busy=false;vaBusy(false)}
 }
 const lastPara=t=>String(t||'').replace(/\*\*/g,'').trim();
@@ -5544,6 +5544,6 @@ show(location.hash.slice(1)||UI.start||'today');
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
-<link rel="stylesheet" href="ua.css?v=63">
+<link rel="stylesheet" href="ua.css?v=70">
 <script src="health.js?v=68"></script>
 </body></html>
