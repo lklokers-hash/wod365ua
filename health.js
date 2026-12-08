@@ -26,14 +26,15 @@ function saveCloud(kind,id,val){return db().then(function(d){if(!d)return;return
 function saveMeta(){saveLocal();return saveCloud('state','zepp',{key:ST.key,manual:ST.manual})}
 
 /* ---------- загрузка из intervals.icu ---------- */
-function req(path){return fetch(API+path,{headers:{Authorization:'Basic '+btoa('API_KEY:'+ST.key)}}).then(function(r){
+function req(path){return fetch(API+path,{cache:'no-store',headers:{Authorization:'Basic '+btoa('API_KEY:'+ST.key)}}).then(function(r){
   if(r.status===401||r.status===403)throw new Error('Ключ не подошёл — проверь API key в intervals.icu');if(!r.ok)throw new Error('intervals.icu ответил '+r.status);return r.json()})}
 var busy=false;
 function pull(force){if(!ST.key||busy)return Promise.resolve();
   var now=Date.now();if(!force&&now-ST.last<3*3600*1000)return Promise.resolve();
   if(!navigator.onLine)return Promise.resolve();busy=true;paint();
   var to=ymd(addDays(new Date(),1)),from=ymd(addDays(new Date(),-30));
-  return Promise.all([req('/athlete/0/wellness?oldest='+from+'&newest='+to),req('/athlete/0/activities?oldest='+from+'&newest='+to)]).then(function(r){
+  return Promise.all([req('/athlete/0/wellness?oldest='+from+'&newest='+to),req('/athlete/0/activities?oldest='+from+'&newest='+to),req('/athlete/0').catch(function(){return null})]).then(function(r){
+    if(r[2])ST.who={id:r[2].id,name:r[2].name,zepp:r[2].zepp_user_id||''};
     ST.cnt={w:(r[0]||[]).filter(function(x){return x&&(x.sleepSecs||x.restingHR||x.hrv||x.steps)}).length,a:(r[1]||[]).length};
     (r[0]||[]).forEach(function(w){var d=w.id||w.date;if(!d)return;var v={date:d,sleepSecs:w.sleepSecs||null,sleepScore:w.sleepScore||null,sleepQuality:w.sleepQuality||null,
       restingHR:w.restingHR||null,hrv:w.hrv||w.hrvSDNN||null,avgSleepingHR:w.avgSleepingHR||null,steps:w.steps||null,spO2:w.spO2||null,stressZ:w.stress||null,readinessZ:w.readiness||null};
@@ -115,7 +116,7 @@ function html(){var today=ymd(new Date());
       '<div class="zp-am"><span>⏱ <em>'+hms(t.moving||t.elapsed)+'</em></span>'+(t.avgHr?'<span>♥ ср <em>'+Math.round(t.avgHr)+'</em></span>':'')+(t.maxHr?'<span>макс <em>'+Math.round(t.maxHr)+'</em></span>':'')+(t.kcal?'<span>'+Math.round(t.kcal)+' ккал</span>':'')+(t.load?'<span>нагрузка '+Math.round(t.load)+'</span>':'')+'</div>'+
       zonesBar(t.zones)+(o?'<div class="zp-hr">'+(streams[t.id]?hrSvg(streams[t.id]):'<p class="zp-note">Загружаю пульс…</p>')+'</div>':'')+'</div>'}).join(''):'<p class="zp-note">Пока пусто. Синхронизируй часы в Zepp — через несколько минут тренировка появится в intervals.icu и здесь.</p>')+'</div>'+
     (ST.err?'<p class="zp-note zp-err">'+esc(ST.err)+'</p>':'')+
-    (ST.cnt&&!ST.err?'<p class="zp-note">Проверка связи: intervals.icu отдал за 30 дней <b>'+ST.cnt.a+'</b> тренировок и <b>'+ST.cnt.w+'</b> дней со сном/пульсом.'+(ST.cnt.a+ST.cnt.w===0?' Значит, от Zepp туда пока ничего не пришло — открой календарь intervals.icu и нажми там «Download Old Data» в настройках Amazfit.':'')+'</p>':'')+
+    (ST.cnt&&!ST.err?'<p class="zp-note">Проверка связи: intervals.icu отдал за 30 дней <b>'+ST.cnt.a+'</b> тренировок и <b>'+ST.cnt.w+'</b> дней со сном/пульсом.'+(ST.who?' Ключ от аккаунта <b>'+esc(ST.who.id)+'</b>'+(ST.who.zepp?', Zepp ID '+esc(ST.who.zepp):'')+'.':'')+(ST.cnt.a+ST.cnt.w===0?' Значит, от Zepp туда пока ничего не пришло — открой календарь intervals.icu и нажми там «Download Old Data» в настройках Amazfit.':'')+'</p>':'')+
     '<p class="zp-src">Источник: Zepp через intervals.icu'+(ST.last?' · обновлено '+new Date(ST.last).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'')+' · <a href="#" data-zpoff style="color:#6E6E74">отключить</a></p></div>'}
 function mount(){var day=document.getElementById('v-day');if(!day||day.hidden)return;var c=document.getElementById('zpCard');
   if(!c){addCss();var w=document.createElement('div');w.innerHTML=html();var first=day.querySelector('.lv-c,.box');if(first&&first.parentNode===day)day.insertBefore(w.firstChild,first.nextSibling);else day.prepend(w.firstChild)}}
