@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;700&family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>document.documentElement.classList.add("ua")</script>
-<script src="sync.js?v=65"></script>
+<script src="ai.js?v=69"></script>
+<script src="sync.js?v=69"></script>
 <script>try{if(localStorage.getItem("wod-simple")!=="0")document.documentElement.classList.add("simple")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
 /* Layout: тёмная «шапка зала» с полосой блинов, ниже рабочая зона; цвета групп мышц = цвета бамперных блинов */
@@ -1322,10 +1323,10 @@ html.kz main.in{max-width:860px!important;padding-top:24px!important}
 document.addEventListener('DOMContentLoaded',()=>{
   const H=document.documentElement;H.classList.add('kz');
   const NAV=[
-    ['Тренировка',[['day','Сегодня','today'],['cat2','Комплексы','list'],['gym','Силовые в зале','dumbbell'],['abs','Пресс каждый день','abs'],['sport','Другие виды спорта','medal'],['home','Тренировки для девушек','home']]],
-    ['Прогресс',[['journal','Журнал тренировок','check'],['diary','Отчёты · 365 дней','cal'],['records','Рекорды','trophy'],['stats','Статистика','chart'],['hero','Уровни и награды','star']]],
-    ['Знания',[['lab:lib','Техника упражнений','book'],['lab:norm','Сравнение с атлетами','timer'],['lab:prog','Подбор рабочего веса','up'],['muscles','Нагрузка по мышцам','body'],['guide','Справочник','note']]],
-    ['Моё',[['profile','Профиль и инвентарь','user'],['saved','Избранное','bookmark']]]
+    ['В бой',[['day','Тренировка дня','today'],['cat2','Арсенал: 6 400 комплексов','list'],['gym','Железо: силовые в зале','dumbbell'],['abs','Пресс-челлендж','abs'],['home','Женский кроссфит','home'],['sport','Другие виды спорта','medal']]],
+    ['Прогресс',[['journal','Журнал побед','check'],['diary','День N/365 · отчёты','cal'],['records','Мои рекорды','trophy'],['stats','Цифры и графики','chart'],['hero','Уровни и награды','star']]],
+    ['Голова',[['lab:lib','Техника движений','book'],['lab:norm','Сравни себя с атлетами','timer'],['lab:prog','Калькулятор рабочего веса','up'],['muscles','Карта нагрузки мышц','body'],['guide','Справочник кроссфитера','note']]],
+    ['Моё',[['profile','Профиль: пол, уровень, инвентарь','user'],['saved','Избранное','bookmark']]]
   ];
   const MORE=[['families','Похожие комплексы','copy'],['team','Команда','users'],['cross','Список cross-expert','link'],['log','История действий','history'],['settings','Настройки','gear']];
   const NAMES={};NAV.forEach(g=>g[1].forEach(([k,t])=>NAMES[k]=t));MORE.forEach(([k,t])=>NAMES[k]=t);
@@ -3391,8 +3392,18 @@ function exItem(k,extra){const x=HX[k];if(!x)return `<li>${esc(hxName(k))}</li>`
   const gs=Object.entries(x[1]).sort((a,b)=>b[1]-a[1]);
   return `<li><details class="hx"><summary><span><b>${esc(extra?extra+' ':'')}${esc(x[0])}</b></span><span class="hdot">${gs.slice(0,3).map(([g])=>`<i style="background:var(--${g})" title="${esc(HGN[g])}"></i>`).join('')}</span></summary><div class="hxd"><p>${esc(x[2])}</p><p class="muted"><b>Легче:</b> ${esc(x[3])}</p><div class="hpills">${gs.map(([g,v])=>hpill(g,v)).join('')}</div></div></details></li>`}
 function wItem(k){const w=HW[k];return `<li><details class="hx"><summary><span>${esc(w[0])}</span></summary><div class="hxd"><p>${esc(w[1])}</p></div></details></li>`}
+let WF={lv:store.get('wod-wf-lv','Базовый'),n:12};
+function wfPick(lv){const day=Math.floor(Date.now()/864e5);const pool=IT.filter(c=>c.level===lv&&c.minutes&&c.minutes<=(lv==='Базовый'?18:lv==='Средний'?24:32)&&c.lines&&c.lines.length>=2&&c.lines.length<=12&&!/(1ПМ|1RM|максимум)/i.test(c.title+' '+c.fmt));
+  const out=[];if(!pool.length)return out;let i=(day*7)%pool.length;const seen=new Set();while(out.length<Math.min(WF.n,pool.length)){const c=pool[i%pool.length];i+=37;if(seen.has(c.i))continue;seen.add(c.i);out.push(c)}return out}
 function renderHome(){
   const root=document.getElementById('v-home');if(!root||root.hidden)return;
+  if(typeof lvIsOn==='function'&&lvIsOn()){const keepSex=LV.sex;LV.sex='f';const L=wfPick(WF.lv);
+    const tabs=[['Базовый','Новичок','короткие, без тяжёлой штанги'],['Средний','Средний','классика с весами'],['Продвинутый','Продвинутый','тяжело и долго']];
+    root.innerHTML=`<p class="lv-eyebrow">Женский кроссфит</p><h1 class="lv-h1">Сильная. Быстрая. Своя.</h1><p class="lv-mut" style="font-size:16px;margin-bottom:14px">${L.length} комплексов на сегодня — веса уже женские (гиря 16 вместо 24, штанга ~70%). Подборка меняется каждый день.</p>
+    <div class="lv-lvls" style="margin-bottom:16px">${tabs.map(([k,t,d])=>`<button type="button" class="lv-lvl${WF.lv===k?' on':''}" data-wflv="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+    ${L.map(c=>lvCard(c,'',{label:'Женский кроссфит'})).join('')}
+    <button type="button" class="lv-b2 lv-w" data-wfmore style="margin-top:8px">Показать ещё</button>`;
+    LV.sex=keepSex;return}
   const L=HH.list;const done=new Set(L.map(e=>e.day));const next=homeNext();if(!HSEL)HSEL=next;
   const todayE=L.filter(e=>e.date===TODAY);
   // плитки
@@ -3563,7 +3574,7 @@ function bestStreak(E){const ds=[...new Set(E.map(e=>e.date))].sort();let best=0
 function curStreak(E){const ds=new Set(E.map(e=>e.date));let d=new Date(),n=0;if(!ds.has(dkey(d)))d.setDate(d.getDate()-1);while(ds.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function heroState(){const E=myEntries();let ax=0;try{ax=abXP()}catch(x){}const xp=E.reduce((a,e)=>a+entryXP(e),0)+ax;const L=levelOf(xp);const lo=L>1?xpNeed(L-1):0,hi=xpNeed(L);const rank=RANKS.filter(r=>L>=r[0]).pop()[1];return {E,xp,L,lo,hi,rank,pct:Math.max(0,Math.min(1,(xp-lo)/(hi-lo))),streak:curStreak(E),best:bestStreak(E)}}
 function renderAbLv(){try{const s=heroState();const el=document.getElementById('abLv');if(el){el.innerHTML=`${EMBLEM(s.L)}<span><b>${esc(s.rank)}</b><i class="ab-xp"><i style="width:${(s.pct*100).toFixed(0)}%"></i></i></span>`;el.setAttribute('aria-label',`Уровень ${s.L}, ${s.rank}. Открыть раздел «Герой»`)}const bn=document.getElementById('bnLv');if(bn)bn.textContent=s.L;const tl=document.getElementById('tabLv');if(tl)tl.textContent=s.L}catch(x){}}
-function heroReady(){if(!window.claude)return true;if(H.mode!=='db')return false;try{if(HH.db&&!HH.ready)return false}catch(x){}return H.ready||H.owner===false}
+function heroReady(){if(!window.claude||window.claude.noDb)return true;if(H.mode!=='db')return false;try{if(HH.db&&!HH.ready)return false}catch(x){}return H.ready||H.owner===false}
 let HERO_T0=0;function heroQuiet(){if(!HERO_T0)HERO_T0=Date.now();return Date.now()-HERO_T0<9000}
 function checkLevelUp(s){if(!heroReady())return;const seen=+store.get('wod-lv',0);if(!seen||heroQuiet()){if(s.L>seen)store.set('wod-lv',s.L);return}if(s.L>seen){store.set('wod-lv',s.L);toast(`Новый уровень ${s.L} — «${s.rank}»!`,{type:'ok',ms:6000});try{buzz([60,40,60,40,120])}catch(x){}act('ui','Новый уровень: '+s.L)}}
 
@@ -4375,7 +4386,7 @@ async function vaRun(text){
   let r=null;try{r=await localCmd(text)}catch(e){r='Не получилось: '+(e&&e.message||e)}
   if(r&&typeof r==='object'){const d=vaPush('ai',r.text);if(r.go){const b=document.createElement('button');b.type='button';b.className='btn ghost va-go';b.textContent='Открыть журнал →';b.onclick=()=>{vaClose();location.hash=r.go};d.appendChild(document.createElement('br'));d.appendChild(b)}speak(r.text.split('\n').slice(0,3).join('. '));act('ui','Голос: '+text.slice(0,80));return}
   if(r){const d=vaPush('ai',r);vaDecor(d,VA.undo.length>u0||VA._grew);speak(r);act('ui','Голос: '+text.slice(0,80));try{buzz(30)}catch(x){}return}
-  if(!VA.sample){vaPush('ai','Не понял команду. Скажи «помощь» — покажу примеры. Сложные просьбы выполняет Claude внутри приложения, он здесь недоступен.');return}
+  if(!VA.sample){vaPush('ai','Без ИИ я понимаю только простые команды — скажи «помощь». Подключи бесплатного ИИ-тренера: он поймёт любую фразу, запишет тренировку и прочитает комплекс с фото. Открываю подключение…');try{setTimeout(function(){WODAI.open()},900)}catch(x){}return}
   const b=vaPush('ai','Думаю…');b.classList.add('wait');await vaAI(text,b);b.classList.remove('wait');vaDecor(b,VA.undo.length>u0);const dr=document.querySelector('#vaLog .va-draft');if(dr){const L=document.getElementById('vaLog');L.appendChild(dr);L.scrollTop=L.scrollHeight}
 }
 function vaOpen(listen){const s=document.getElementById('vSheet');s.hidden=false;try{fabMenu(false)}catch(x){}const q=document.getElementById('vaQ');
@@ -4914,7 +4925,7 @@ const LVL3={rx:'Rx',scaled:'Облегчённо',beginner:'Новичок'};
 const LVD={rx:'Как написано: полные веса и повторы',scaled:'Веса ~70%, повторы ~75%',beginner:'Веса ~50%, повторы вдвое меньше, простые замены'};
 const LVEQ=['Штанга','Турник','Гантели','Гиря','Гребной','Скакалка','Тумба','Кольца','Байк','Брусья','Медбол','Канат','Лыжный'];
 const LVSLOT={s:'Сила',m:'Основной комплекс',f:'Финишер'};
-const LV={level:store.get('wod-lv-level','rx'),chosen:!!store.get('wod-lv-chosen',false),tick:store.get('wod-lv-tick',true),card:{},ct:{},del:null,
+const LV={sex:store.get('wod-lv-sex',''),level:store.get('wod-lv-level','rx'),chosen:!!store.get('wod-lv-chosen',false),tick:store.get('wod-lv-tick',true),card:{},ct:{},del:null,
   cat:{q:'',f:null,v:null,mine:true,max:60,shown:20,open:null,mus:new Set(),src:new Set(),noeq:new Set(),hist:'',sort:'site',fold:'',tip:null}};
 const lvIsOn=()=>document.documentElement.classList.contains('simple');
 
@@ -4947,7 +4958,10 @@ function lvHead(){const el=document.getElementById('lvHead');if(!el)return;let h
   <div class="lv-hr"><button type="button" class="lv-mic" data-lvmic aria-label="Голосовой помощник">🎤</button><div style="text-align:right"><p class="lv-streak">${h.streak}</p><p class="lv-sub">${plural(h.streak,'день','дня','дней')} подряд</p></div></div>`;
   document.querySelectorAll('#lvNav [data-lvt]').forEach(b=>b.classList.toggle('on',b.dataset.lvt===cur));}
 /* карточка комплекса (как в образце) */
-function lvLines(c){return ((c.ru&&c.ru.lines&&c.ru.lines.length?c.ru.lines:c.lines)||[])}
+function lvLines(c){const L=((c.ru&&c.ru.lines&&c.ru.lines.length?c.ru.lines:c.lines)||[]);return LV.sex==='f'?L.map(femW):L}
+const KBF={32:24,28:20,24:16,20:12,16:12,12:8};
+function femW(t){t=String(t);if(/\d\s*\/\s*\d/.test(t))return t.replace(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)(\s*(?:кг|kg|lb|фунт|см|cm|"|″|in))/gi,'$2$3');
+  const kb=/гир/i.test(t);return t.replace(/(\d+(?:[.,]\d+)?)\s*(кг|kg)/gi,(m,n,u)=>{const v=parseFloat(String(n).replace(',','.'));if(!(v>=8))return m;const w=kb?(KBF[v]||Math.max(8,Math.round(v*0.67/4)*4)):Math.max(5,Math.round(v*0.7/2.5)*2.5);return String(w).replace('.',',')+u})}
 function lvT(c){try{return ruTitle(c)}catch(x){return c.title}}
 function lvCard(c,k,opt){opt=opt||{};const lv=LV.card[c.i]||LV.level;const te=todayEntry(c.title);const ct=LV.ct[c.i];
   const lab=(opt.label||LVSLOT[k]||'Комплекс')+' · ≈'+lvMin(c,k)+' мин · '+c.level;
@@ -5058,7 +5072,7 @@ function shotPick(){const inp=document.createElement('input');inp.type='file';in
 async function shotBlob(f){try{const bm=await createImageBitmap(f);const s=Math.min(1,2000/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(b=>r(b||f),'image/jpeg',0.85))}catch(x){return f}}
 function shotSet(m){SHOT.msg=m;const el=document.getElementById('lvShot');if(el)el.innerHTML=lvShotHtml()}
 async function shotRun(F){if(SHOT.busy)return;SHOT.busy=true;SHOT.res=[];shotSet('Читаю скриншот… обычно 10–30 секунд');
-  try{const sample=await claude.use('sample');if(!sample){shotSet('Распознавание недоступно в этом просмотре. Открой приложение на claude.ai под своим аккаунтом.');return}
+  try{const sample=await claude.use('sample');if(!sample){shotSet('Чтобы читать комплексы с фото, подключи бесплатного ИИ-тренера (меню → Ещё → ИИ-тренер).');try{WODAI.open()}catch(x){}return}
     let ok=true;try{const lim=await sample.limits();ok=!!(lim&&lim.images)}catch(x){}
     if(!ok){shotSet('Здесь Claude пока не принимает картинки. Обнови страницу; если не поможет — открой приложение в браузере на claude.ai.');return}
     const imgs=[];for(const f of F)imgs.push(await shotBlob(f));
@@ -5447,10 +5461,11 @@ function renderJournal(){const root=document.getElementById('v-journal');if(!roo
   if(ch)lvAdopt(ch.closest('.cols'),host);if(ex)lvAdopt(ex.closest('.box'),host);try{renderHistory()}catch(x){}try{renderEx()}catch(x){}}
 /* ПРОФИЛЬ */
 const LVMAX=[['dl','Становая тяга'],['bsq','Присед'],['fsq','Фронтальный присед'],['sp','Жим стоя'],['bp','Жим лёжа'],['cl','Взятие на грудь'],['sn','Рывок'],['cj','Толчок']];
+function lvSexChips(){return `<div class="lv-lvls">${[['m','Мужчина','Мужские веса, как в оригинале комплекса'],['f','Женщина','Женские веса: 24→16 кг гиря, штанга ~70%, где в комплексе указано «мужской/женский» — берём женский']].map(([k,t,d])=>`<button type="button" class="lv-lvl${LV.sex===k?' on':''}" data-lvsex="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`}
 function lvLevels(attr){return `<div class="lv-lvls">${Object.keys(LVL3).map(x=>`<button type="button" class="lv-lvl${LV.level===x?' on':''}" ${attr}="${x}"><b>${LVL3[x]}</b><span>${LVD[x]}</span></button>`).join('')}</div>`}
 function lvEqChips(attr){return `<div class="lv-chips">${LVEQ.map(e=>`<button type="button" class="lv-chip${tst.eq.has(e)?' on':''}" ${attr}="${e}">${e}</button>`).join('')}</div>`}
 function renderProfile(){const root=document.getElementById('v-profile');if(!root||root.hidden)return;lvHead();
-  root.innerHTML=`<section class="lv-c"><h3 class="lv-h3s" style="margin-bottom:12px">Мой уровень</h3>${lvLevels('data-lvsetlv')}</section>
+  root.innerHTML=`<section class="lv-c"><h3 class="lv-h3s" style="margin-bottom:12px">Кто тренируется</h3>${lvSexChips()}</section><section class="lv-c"><h3 class="lv-h3s" style="margin-bottom:12px">Мой уровень</h3>${lvLevels('data-lvsetlv')}</section>
   <section class="lv-c"><h3 class="lv-h3s" style="margin-bottom:12px">Инвентарь</h3>${lvEqChips('data-lveq')}</section>
   <section class="lv-c lv-sp"><h3 class="lv-h3s">Звук</h3><label class="lv-chk"><input type="checkbox" data-lvsnd${UI.sound?' checked':''}>Звуки («пиим» при отметке, сигналы этапов, фанфары)</label><label class="lv-chk"><input type="checkbox" data-lvtick${LV.tick?' checked':''}>«Тик-так» во время таймера</label><button type="button" class="lv-b2" data-lvtest>🔊 Проверить звук</button></section>
   <section class="lv-c"><h3 class="lv-h3s">Мои максимумы (1 повтор, кг)</h3><p class="lv-mut" style="margin-top:4px">Впишите вес — рядом появятся рабочие проценты.</p><div class="lv-maxes">${LVMAX.map(([k,n])=>{const v=PR.vals[k]&&PR.vals[k].kg;return `<div class="lv-mx"><span>${n}</span><input class="lv-in" inputmode="decimal" placeholder="кг" data-lvmax="${k}" value="${v?lvC(v):''}"><span class="lv-mut lv-xs" data-lvpct="${k}">${v?[60,70,80].map(p=>p+'% = '+lvC(Math.round(v*p/100/2.5)*2.5)).join(' · '):'—'}</span></div>`}).join('')}</div></section>
@@ -5458,21 +5473,24 @@ function renderProfile(){const root=document.getElementById('v-profile');if(!roo
 /* СТАРТОВЫЙ ЭКРАН */
 function renderOnb(){const root=document.getElementById('v-onb');if(!root||root.hidden)return;
   root.innerHTML=`<div class="lv-onb"><p class="lv-eyebrow">WOD 365</p><h1 class="lv-h1">Выбери свою программу</h1><p class="lv-mut" style="font-size:16px">${IT.length.toLocaleString('ru-RU')} комплексов. Каждый день — разминка, сила, основной комплекс, финишер и заминка.</p>
-  <section class="lv-c"><h2 class="lv-h3s" style="margin-bottom:12px">1. Уровень</h2>${lvLevels('data-lvsetlv')}</section>
-  <section class="lv-c"><h2 class="lv-h3s">2. Что есть в зале</h2><p class="lv-mut" style="margin:4px 0 12px">Комплексы подбираются только под этот инвентарь.</p>${lvEqChips('data-lveq')}</section>
+  <section class="lv-c"><h2 class="lv-h3s" style="margin-bottom:12px">1. Кто сегодня в бою?</h2>${lvSexChips()}</section>
+  <section class="lv-c"><h2 class="lv-h3s" style="margin-bottom:12px">2. Твой уровень</h2>${lvLevels('data-lvsetlv')}</section>
+  <details class="lv-c lv-fd"><summary class="lv-h3s">Инвентарь — по умолчанию всё, что есть в кроссфит-зале</summary><p class="lv-mut" style="margin:8px 0 12px">Сними лишнее, если чего-то нет.</p>${lvEqChips('data-lveq')}</details>
   <button type="button" class="lv-b1 lv-w lv-big1" data-lvstart>Начать заниматься →</button></div>`}
 function lvHasData(){try{return !!(LV.chosen||(H.list&&H.list.length)||plan||store.get('wod-plan',null)||store.get('wod-teq',null))}catch(x){return false}}
 function lvChanged(){if(!lvIsOn())return;if(cur==='onb'&&lvHasData()){LV.chosen=true;store.set('wod-lv-chosen',true);location.hash='day';return}try{if(cur==='day')renderDay();if(cur==='journal')renderJournal();if(cur==='cat2'&&LV.cat.open!=null)lvCatPaint();lvHead()}catch(x){}}
 function lvSaveEq(){store.set('wod-teq',[...tst.eq]);try{tchips()}catch(x){}try{persistPlan()}catch(x){}clearTimeout(lvEqT);lvEqT=setTimeout(()=>toast('Инвентарь сохранён. Сегодняшний план не меняется — новый подберётся завтра или по кнопке «Подобрать другой план»',{ms:4500}),600)}
 let lvEqT=null;
+document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('[data-wflv]');if(w){WF.lv=w.dataset.wflv;store.set('wod-wf-lv',WF.lv);WF.n=12;renderHome();return}if(e.target.closest&&e.target.closest('[data-wfmore]')){WF.n+=12;renderHome()}});
 document.addEventListener('click',async e=>{if(!lvIsOn())return;const T=e.target;
   const nv=T.closest('[data-lvt]');if(nv){location.hash=nv.dataset.lvt;return}
   if(T.closest('[data-lvmore2]')){const m=document.getElementById('moreOpen');if(m)m.click();return}
   if(T.closest('[data-lvmic]')){const m=document.getElementById('abMic');if(m)m.click();return}
   if(T.closest('[data-lvcardio]')){const f=document.getElementById('fabBtn');if(f){f.click();setTimeout(()=>{const c=document.querySelector('[data-fab="cardio"]');if(c)c.click()},150)}return}
+  const sx=T.closest('[data-lvsex]');if(sx){LV.sex=sx.dataset.lvsex;store.set('wod-lv-sex',LV.sex);LV.card={};document.querySelectorAll('[data-lvsex]').forEach(b=>b.classList.toggle('on',b.dataset.lvsex===LV.sex));try{if(cur==='day')renderDay();if(cur==='home')renderHome()}catch(x){}return}
   const sl=T.closest('[data-lvsetlv]');if(sl){LV.level=sl.dataset.lvsetlv;store.set('wod-lv-level',LV.level);LV.card={};document.querySelectorAll('[data-lvsetlv]').forEach(b=>b.classList.toggle('on',b.dataset.lvsetlv===LV.level));lvHead();return}
   const eq=T.closest('[data-lveq]');if(eq){const k=eq.dataset.lveq;tst.eq.has(k)?tst.eq.delete(k):tst.eq.add(k);eq.classList.toggle('on',tst.eq.has(k));if(cur!=='onb')lvSaveEq();return}
-  if(T.closest('[data-lvstart]')){store.set('wod-teq',[...tst.eq]);LV.chosen=true;store.set('wod-lv-chosen',true);lvGo();try{const any=H.list.some(x=>x.date===TODAY&&BY[x.title]);if(!any&&!plan)buildPlan()}catch(x){}location.hash='day';return}
+  if(T.closest('[data-lvstart]')){if(!LV.sex){LV.sex='m';store.set('wod-lv-sex','m')}store.set('wod-teq',[...tst.eq]);LV.chosen=true;store.set('wod-lv-chosen',true);lvGo();try{const any=H.list.some(x=>x.date===TODAY&&BY[x.title]);if(!any&&!plan)buildPlan()}catch(x){}location.hash='day';return}
   const card=T.closest('[data-lvc]');const c=card&&IT[+card.dataset.lvc];const k=card&&card.dataset.lvk;
   const lb=T.closest('[data-lvlv]');if(lb&&c){LV.card[c.i]=lb.dataset.lvlv;card.outerHTML=lvCard(c,k,cur==='cat2'?{extra:`<button type="button" class="lv-b2" data-lvpin>＋ В план на сегодня</button><button type="button" class="lv-b2" data-lvclose>Свернуть</button>`}:{});return}
   if(T.closest('[data-lvdone]')&&c){const b=T.closest('[data-lvdone]');b.disabled=true;const res=(card.querySelector('[data-lvres]')||{}).value||'';const lv=LV.card[c.i]||LV.level;

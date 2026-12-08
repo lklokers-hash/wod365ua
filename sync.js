@@ -95,7 +95,8 @@ if(CONFIGURED&&ses&&ses.uid){
   var USER={isOwner:function(){return Promise.resolve(true)},canEdit:function(){return Promise.resolve(true)},can:function(){return true},
     id:function(){return Promise.resolve(uid)},me:function(){return Promise.resolve({id:uid,name:ses.email||'',email:ses.email||''})},
     profiles:function(ids){var o={};(ids||[]).forEach(function(i){o[i]={id:i,name:i===uid?(ses.email||''):''}});return Promise.resolve(o)},search:function(){return Promise.resolve([])}};
-  window.claude={use:function(n){return Promise.resolve(n==='db'?DB:n==='user'?USER:null)}};
+  try{var aiDoc=cache['state/ai'];if(aiDoc&&aiDoc.key&&window.WODAI)WODAI.setCloudKey(aiDoc.key)}catch(e){}
+  window.claude={use:function(n){if(n==='sample')return Promise.resolve(window.WODAI&&WODAI.key()?WODAI.sample:null);return Promise.resolve(n==='db'?DB:n==='user'?USER:null)}};
   AUTH.state=function(){return {pending:queue.length,err:syncErr,last:lastSync,pulled:pulled}};
   AUTH.syncNow=function(){push();return pull()};
   /* первый вход: перенести то, что было записано на этом устройстве без аккаунта */
@@ -108,6 +109,8 @@ if(CONFIGURED&&ses&&ses.uid){
   if(queue.length)schedulePush();
 }
 
+/* без синхронизации: только ИИ-тренер, если пользователь вставил свой ключ */
+if(!window.claude&&window.WODAI&&WODAI.key())window.claude={noDb:true,use:function(n){return Promise.resolve(n==='sample'?WODAI.sample:null)}};
 /* ---------- окно аккаунта ---------- */
 var CSS='.sb-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}'+
 '.sb-box{width:100%;max-width:380px;background:var(--panel,#1B1F23);color:var(--ink,#E6E8EA);border:1px solid var(--line,#2C3238);border-radius:18px;padding:22px;font:15px/1.45 var(--f-body,system-ui)}'+
@@ -158,6 +161,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAcc()})
 function sideBtn(){if(!CONFIGURED)return;var more=document.querySelector('.kz-side .kz-more');if(!more||more.querySelector('.sb-acc'))return;
   if(ses)document.documentElement.classList.add('sb-on');
   var b=el('<button type="button" class="kz-a sb-acc2" data-sbopen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Синхронизация устройств</button>');b.classList.add('sb-acc');more.appendChild(b);
+  var ai=el('<button type="button" class="kz-a" data-aiopen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/></svg>ИИ-тренер'+(window.WODAI&&WODAI.key()?' ✓':' · подключить')+'</button>');more.insertBefore(ai,more.children[1]||null);
   if(!ses&&!side().querySelector('.sb-join')){var j=el('<button type="button" class="kz-copy sb-join" data-sbopen>↻ Подключить мои данные</button>');var cp=side().querySelector('.kz-copy');if(cp&&cp.parentNode)cp.parentNode.insertBefore(j,cp.nextSibling);else side().prepend(j)}}
 function side(){return document.querySelector('.kz-side')}
 document.addEventListener('DOMContentLoaded',function(){addCss();setTimeout(sideBtn,0);setTimeout(sideBtn,1500)});
