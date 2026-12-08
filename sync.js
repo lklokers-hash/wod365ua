@@ -115,7 +115,7 @@ var CSS='.sb-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);d
 '.sb-box input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#2C3238);background:var(--bg,#14171A);color:inherit;font:inherit}'+
 '.sb-row{display:flex;gap:8px;flex-wrap:wrap}.sb-row button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line,#2C3238);background:var(--soft,#22272C);color:inherit;font:inherit;font-weight:600;cursor:pointer}'+
 '.sb-row button.hot{background:var(--accent,#8DB8A4);color:#10201A;border-color:transparent}.sb-msg{min-height:20px;font-size:13.5px;margin:6px 0 0}.sb-msg.err{color:#E39A9A}.sb-msg.ok{color:#7FBF95}'+
-'.sb-x{float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1}html.sb-on #kzSync{cursor:pointer;pointer-events:auto!important}';
+'.sb-x{float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1}html #kzSync{cursor:pointer;pointer-events:auto!important}';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var ov=null;
@@ -129,7 +129,7 @@ function body(){
       '<div class="sb-row">'+(AUTH.key()?'<button class="hot" data-sbcopy>Скопировать ссылку</button>':'')+'<button data-sbsync>Обновить</button></div><div class="sb-row" style="margin-top:8px"><button data-sbout>Отключить на этом устройстве</button></div><div class="sb-msg" data-sbm></div>'}
   return '<button class="sb-x" data-sbx aria-label="Закрыть">×</button><h3>Синхронизация устройств</h3><p>Сейчас тренировки хранятся только в этом браузере. Включи синхронизацию — получишь личный QR-код: откроешь его на телефоне и ноутбуке, и журнал будет общий. Без почты и паролей.</p>'+
     (window.__sbLinkErr?'<p style="color:#E39A9A">Ссылка не сработала: '+esc(window.__sbLinkErr)+'</p>':'')+
-    '<div class="sb-row"><button class="hot" data-sbnew>Включить синхронизацию</button></div><div class="sb-msg" data-sbm></div>'}
+    '<p style="margin:4px 0 8px"><b>Уже включал на другом устройстве?</b> Вставь сюда свою личную ссылку (или ключ после #sync=):</p>'+'<input type="text" data-sblink autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://wod365ua.netlify.app/#sync=…">'+'<div class="sb-row"><button class="hot" data-sbjoin>Подключить по ссылке</button></div>'+'<p style="margin:16px 0 8px">Первый раз? Создай новую синхронизацию:</p><div class="sb-row"><button data-sbnew>Включить синхронизацию</button></div><div class="sb-msg" data-sbm></div>'}
 function drawQr(){var box=ov&&ov.querySelector('[data-sbqr]');if(!box)return;var link=AUTH.link();
   function go(){try{box.innerHTML='';new window.QRCode(box,{text:link,width:180,height:180,correctLevel:window.QRCode.CorrectLevel.M})}catch(e){box.remove()}}
   if(window.QRCode)return go();var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=go;sc.onerror=function(){box.remove()};document.head.appendChild(sc)}
@@ -143,9 +143,11 @@ function msg(t,c){var m=ov&&ov.querySelector('[data-sbm]');if(m){m.textContent=t
 function ruErr(e){var m=String(e&&e.message||e);if(/Invalid login/i.test(m))return 'Неверная почта или пароль.';if(/already registered|already exists/i.test(m))return 'Такой аккаунт уже есть — нажми «Войти».';
   if(/Password should be/i.test(m))return 'Пароль слишком короткий: нужно от 6 символов.';if(/not confirmed/i.test(m))return 'Почта не подтверждена: открой письмо от Supabase и нажми ссылку.';if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверь интернет.';return m}
 document.addEventListener('click',function(e){var t=e.target;
-  if(t.closest&&t.closest('#kzSync')&&ses){openAcc();return}
+  if(t.closest&&t.closest('#kzSync')){openAcc();return}
   if(!ov||!ov.contains(t)){return}
   if(t===ov||t.closest('[data-sbx]')){closeAcc();return}
+  if(t.closest('[data-sbjoin]')){var li=ov.querySelector('[data-sblink]'),raw=(li&&li.value||'').trim(),mm=/([a-z0-9]{8,})\.([a-z0-9]{16,})/.exec(raw);if(!mm){msg('Вставь свою личную ссылку целиком.','err');return}
+    msg('Подключаю…');AUTH.signInKey(mm[1]+'.'+mm[2]).then(function(){msg('Готово ✓ Загружаю твои данные…','ok');setTimeout(function(){location.reload()},500)}).catch(function(err){msg(ruErr(err),'err')});return}
   if(t.closest('[data-sbnew]')){msg('Включаю…');AUTH.create().then(function(){msg('Готово ✓','ok');setTimeout(function(){location.reload()},400)}).catch(function(err){msg(ruErr(err),'err')});return}
   if(t.closest('[data-sbcopy]')){var L=AUTH.link();(navigator.clipboard?navigator.clipboard.writeText(L):Promise.reject()).then(function(){msg('Ссылка скопирована','ok')},function(){msg(L,'')});return}
   if(t.closest('[data-sbout]')){AUTH.logout();msg('Отключено на этом устройстве.','ok');setTimeout(function(){location.reload()},300);return}
