@@ -115,7 +115,7 @@ var CSS='.sb-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);d
 '.sb-box input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#2C3238);background:var(--bg,#14171A);color:inherit;font:inherit}'+
 '.sb-row{display:flex;gap:8px;flex-wrap:wrap}.sb-row button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line,#2C3238);background:var(--soft,#22272C);color:inherit;font:inherit;font-weight:600;cursor:pointer}'+
 '.sb-row button.hot{background:var(--accent,#8DB8A4);color:#10201A;border-color:transparent}.sb-msg{min-height:20px;font-size:13.5px;margin:6px 0 0}.sb-msg.err{color:#E39A9A}.sb-msg.ok{color:#7FBF95}'+
-'.sb-x{float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1}html #kzSync{cursor:pointer;pointer-events:auto!important}';
+'.sb-x{float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1}html #kzSync{cursor:pointer;pointer-events:auto!important;position:relative}#kzSync::after{content:"";position:absolute;inset:-16px}';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var ov=null;
@@ -157,7 +157,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAcc()})
 /* кнопка в боковом меню */
 function sideBtn(){if(!CONFIGURED)return;var more=document.querySelector('.kz-side .kz-more');if(!more||more.querySelector('.sb-acc'))return;
   if(ses)document.documentElement.classList.add('sb-on');
-  var b=el('<button type="button" class="kz-a sb-acc2" data-sbopen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Синхронизация устройств</button>');b.classList.add('sb-acc');more.appendChild(b)}
+  var b=el('<button type="button" class="kz-a sb-acc2" data-sbopen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Синхронизация устройств</button>');b.classList.add('sb-acc');more.appendChild(b);
+  if(!ses&&!side().querySelector('.sb-join')){var j=el('<button type="button" class="kz-copy sb-join" data-sbopen>↻ Подключить мои данные</button>');var cp=side().querySelector('.kz-copy');if(cp&&cp.parentNode)cp.parentNode.insertBefore(j,cp.nextSibling);else side().prepend(j)}}
+function side(){return document.querySelector('.kz-side')}
 document.addEventListener('DOMContentLoaded',function(){addCss();setTimeout(sideBtn,0);setTimeout(sideBtn,1500)});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-sbopen]'))openAcc()});
 })();
