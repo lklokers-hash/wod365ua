@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WOD 365"><meta name="theme-color" content="#14171A">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WOD 365"><meta name="theme-color" content="#14171A">
 <style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>WOD 365</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4390,18 +4390,19 @@ async function vaRun(text){
   const b=vaPush('ai','Думаю…');b.classList.add('wait');await vaAI(text,b);b.classList.remove('wait');vaDecor(b,VA.undo.length>u0);const dr=document.querySelector('#vaLog .va-draft');if(dr){const L=document.getElementById('vaLog');L.appendChild(dr);L.scrollTop=L.scrollHeight}
 }
 function vaOpen(listen){const s=document.getElementById('vSheet');s.hidden=false;try{fabMenu(false)}catch(x){}const q=document.getElementById('vaQ');
-  if(listen&&SRC&&!store.get('wod-vamic-off',false))vaMic();else q.focus()}
+  if(listen&&SRC&&!store.get('wod-vamic-off',false))vaMic();else vaFoc(q)}
 function vaClose(){document.getElementById('vSheet').hidden=true;vaMicStop()}
+function vaFoc(q,force){try{if(!force&&matchMedia('(pointer:coarse)').matches)return;q.focus({preventScroll:true})}catch(x){}}
 function vaMicStop(){if(VA.rec){try{VA.rec.stop()}catch(x){}VA.rec=null}document.getElementById('vaMic').classList.remove('on')}
 function vaMic(){
   const b=document.getElementById('vaMic'),q=document.getElementById('vaQ');if(VA.rec){vaMicStop();return}
-  if(!SRC||store.get('wod-vamic-off',false)){q.focus();vaHint(true);return}
+  if(!SRC||store.get('wod-vamic-off',false)){vaFoc(q,1);vaHint(true);return}
   try{const r=new SRC();r.lang='ru-RU';r.interimResults=true;r.continuous=false;let fin='';
     r.onresult=ev=>{let s='';fin='';for(let i=0;i<ev.results.length;i++){s+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript}q.value=s};
-    r.onerror=ev=>{vaMicStop();if(/not-allowed|service-not-allowed|audio-capture/.test(ev.error))store.set('wod-vamic-off',true);if(ev.error!=='aborted'){vaHint(ev.error!=='no-speech');q.focus()}};
+    r.onerror=ev=>{vaMicStop();if(/not-allowed|service-not-allowed|audio-capture/.test(ev.error))store.set('wod-vamic-off',true);if(ev.error!=='aborted'){vaHint(ev.error!=='no-speech');vaFoc(q)}};
     r.onend=()=>{VA.rec=null;b.classList.remove('on');if(fin.trim())vaRun(fin)};
     r.start();VA.rec=r;b.classList.add('on');try{voiceInit()}catch(x){}}
-  catch(e){store.set('wod-vamic-off',true);vaHint(true);q.focus()}
+  catch(e){store.set('wod-vamic-off',true);vaHint(true);vaFoc(q)}
 }
 function vaHint(kb){document.getElementById('vaHint').textContent=kb?'Микрофон страницы недоступен — нажми 🎤 на клавиатуре телефона, скажи команду и нажми «Отправить».':'Нажми 🎙 и скажи команду — или напиши. Простые команды выполняются сразу, остальное делает Claude внутри приложения.'}
 document.getElementById('vaQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('vaForm').requestSubmit()}});
@@ -5544,6 +5545,6 @@ show(location.hash.slice(1)||UI.start||'today');
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
-<link rel="stylesheet" href="ua.css?v=70">
+<link rel="stylesheet" href="ua.css?v=71">
 <script src="health.js?v=68"></script>
 </body></html>
