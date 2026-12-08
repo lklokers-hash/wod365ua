@@ -32,7 +32,7 @@ var busy=false;
 function pull(force){if(!ST.key||busy)return Promise.resolve();
   var now=Date.now();if(!force&&now-ST.last<3*3600*1000)return Promise.resolve();
   if(!navigator.onLine)return Promise.resolve();busy=true;paint();
-  var to=ymd(new Date()),from=ymd(addDays(new Date(),-30));
+  var to=ymd(addDays(new Date(),1)),from=ymd(addDays(new Date(),-30));
   return Promise.all([req('/athlete/0/wellness?oldest='+from+'&newest='+to),req('/athlete/0/activities?oldest='+from+'&newest='+to)]).then(function(r){
     (r[0]||[]).forEach(function(w){var d=w.id||w.date;if(!d)return;var v={date:d,sleepSecs:w.sleepSecs||null,sleepScore:w.sleepScore||null,sleepQuality:w.sleepQuality||null,
       restingHR:w.restingHR||null,hrv:w.hrv||w.hrvSDNN||null,avgSleepingHR:w.avgSleepingHR||null,steps:w.steps||null,spO2:w.spO2||null,stressZ:w.stress||null,readinessZ:w.readiness||null};

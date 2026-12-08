@@ -1,5 +1,5 @@
-const V='wod365-v65';
-const CORE=['./','index.html','manifest.webmanifest','sync.js?v=65','ua.css?v=63','health.js?v=62','icon-192.png','icon-512.png','icon-180.png','bg/list.json','lab/exercises.json'];
+const V='wod365-v66';
+const CORE=['./','index.html','manifest.webmanifest','sync.js?v=65','ua.css?v=63','health.js?v=66','icon-192.png','icon-512.png','icon-180.png','bg/list.json','lab/exercises.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
