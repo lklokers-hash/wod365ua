@@ -83,3 +83,18 @@ html.ua.ua.ua.ua .kz-copy:hover{border-color:#E41E31;color:#fff}
 html.ua.ua.ua.ua body{overflow-x:hidden}
 #vSheet .sheet-pn{max-height:88dvh;overscroll-behavior:contain}
 #vSheet .va-log{overscroll-behavior:contain}
+/* ===== Главный экран: минимум — план, 3 комплекса, пресс. Остальное вниз ===== */
+html.ua.ua.ua.ua #lvHead .lv-hl{display:none!important}
+html.ua.ua.ua.ua #v-day{display:flex!important;flex-direction:column}
+html.ua.ua.ua.ua #v-day>*{order:20}
+html.ua.ua.ua.ua #v-day>section.lv-c:first-child{order:0}
+html.ua.ua.ua.ua #v-day>section.lv-c:first-child .lv-ol,html.ua.ua.ua.ua #v-day>section.lv-c:first-child .lv-bars{display:none!important}
+html.ua.ua.ua.ua #v-day>section.lv-c[data-lvc]{order:1}
+html.ua.ua.ua.ua #v-day>.lv-strips{order:2;display:flex!important;flex-direction:column}
+html.ua.ua.ua.ua #v-day>.lv-strips>*{order:5}
+html.ua.ua.ua.ua #v-day>.lv-strips>.lv-sline:not(.lv-sl-btn){order:0;font-size:17px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+html.ua.ua.ua.ua #v-day>.lv-strips>details:nth-of-type(2){display:none!important}
+html.ua.ua.ua.ua #v-day>.lv-strips>.lv-swap{display:none!important}
+html.ua.ua.ua.ua #v-day>.zp{order:8}
+html.ua.ua.ua.ua #v-day>details.lv-strip{order:9}
+html.ua.ua.ua.ua #v-day>.lv-stg:empty{display:none}

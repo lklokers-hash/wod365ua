@@ -30,7 +30,7 @@ function req(path){return fetch(API+path,{cache:'no-store',headers:{Authorizatio
   if(r.status===401||r.status===403)throw new Error('Ключ не подошёл — проверь API key в intervals.icu');if(!r.ok)throw new Error('intervals.icu ответил '+r.status);return r.json()})}
 var busy=false;
 function pull(force){if(!ST.key||busy)return Promise.resolve();
-  var now=Date.now();if(!force&&now-ST.last<3*3600*1000)return Promise.resolve();
+  var now=Date.now();if(!force&&now-ST.last<15*60*1000)return Promise.resolve();
   if(!navigator.onLine)return Promise.resolve();busy=true;paint();
   var to=ymd(addDays(new Date(),1)),from=ymd(addDays(new Date(),-30));
   return Promise.all([req('/athlete/0/wellness?oldest='+from+'&newest='+to),req('/athlete/0/activities?oldest='+from+'&newest='+to),req('/athlete/0').catch(function(){return null})]).then(function(r){
@@ -103,7 +103,6 @@ function html(){var today=ymd(new Date());
     {k:'Сон',v:d.sleepSecs?hm(d.sleepSecs):'—',i:d.sleepScore?'оценка '+d.sleepScore:(d.avgSleepingHR?'пульс во сне '+d.avgSleepingHR:''),c:d.sleepSecs?(d.sleepSecs>=7*3600?'ok':d.sleepSecs<6*3600?'hot':''):''},
     {k:'Пульс покоя',v:d.restingHR||'—',i:d.restingHR&&y.restingHR?(d.restingHR-y.restingHR>0?'+':'')+(d.restingHR-y.restingHR)+' к вчера':'уд/мин',c:''},
     {k:'ВСР',v:d.hrv?Math.round(d.hrv):'—',i:'мс',c:''},
-    {k:'Стресс',v:m.stress!=null?m.stress+'/10':'—',i:m.anx!=null?'тревога '+m.anx+'/10':'вносишь сам',c:m.stress>=7?'hot':''},
     {k:'Шаги',v:d.steps?d.steps.toLocaleString('ru-RU'):'—',i:'',c:''}];
   var acts=Object.keys(ST.acts).map(function(k){return ST.acts[k]}).sort(function(p,q){return (q.start||'').localeCompare(p.start||'')}).slice(0,5);
   return '<div class="zp" id="zpCard"><div class="zp-top"><div><p class="zp-ey">Часы · Zepp · '+new Date(dd).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+(lag?' · сегодняшние ещё не пришли':'')+'</p><h2 class="zp-h">Броня дня</h2></div>'+
@@ -111,9 +110,6 @@ function html(){var today=ymd(new Date());
     '<div class="zp-main"><div class="zp-plate">'+plateSvg(a&&a.score)+'<div class="zp-score"><b>'+(a?a.score:'—')+'</b><span>ИЗ 100</span></div></div>'+
     '<div><p class="zp-verd">'+(a?esc(a.verdict):'Ждём данные с часов')+'</p><div class="zp-tiles">'+tiles.map(function(t){return '<div class="zp-t '+t.c+'"><small>'+t.k+'</small><b>'+esc(t.v)+'</b>'+(t.i?'<i>'+esc(t.i)+'</i>':'')+'</div>'}).join('')+'</div>'+
     (a?'<p class="zp-note">Из чего броня: '+a.parts.map(function(p){return esc(p.k)+' '+Math.round(p.v)+' ('+esc(p.why)+')'}).join(' · ')+'</p>':'')+'</div></div>'+
-    '<div class="zp-sec"><p>Голова сегодня</p><div class="zp-sl"><label for="zpS">Стресс</label><input id="zpS" type="range" min="0" max="10" step="1" value="'+(m.stress!=null?m.stress:0)+'" data-zpm="stress"><output>'+(m.stress!=null?m.stress:'—')+'</output></div>'+
-    '<div class="zp-sl"><label for="zpA">Тревога</label><input id="zpA" type="range" min="0" max="10" step="1" value="'+(m.anx!=null?m.anx:0)+'" data-zpm="anx"><output>'+(m.anx!=null?m.anx:'—')+'</output></div>'+
-    '<p class="zp-note">Zepp не отдаёт стресс наружу — передвинь сам, это займёт 2 секунды. 0 — спокоен, 10 — на пределе.</p></div>'+
     '<div class="zp-sec"><p>Тренировки с часов</p>'+(acts.length?acts.map(function(t){var o=open[t.id];return '<div class="zp-act" data-zpact="'+esc(t.id)+'"><div class="zp-ar"><b>'+esc(t.name)+'</b><span>'+esc((t.start||'').slice(5,16).replace('T',' '))+'</span></div>'+
       '<div class="zp-am"><span>⏱ <em>'+hms(t.moving||t.elapsed)+'</em></span>'+(t.avgHr?'<span>♥ ср <em>'+Math.round(t.avgHr)+'</em></span>':'')+(t.maxHr?'<span>макс <em>'+Math.round(t.maxHr)+'</em></span>':'')+(t.kcal?'<span>'+Math.round(t.kcal)+' ккал</span>':'')+(t.load?'<span>нагрузка '+Math.round(t.load)+'</span>':'')+'</div>'+
       zonesBar(t.zones)+(o?'<div class="zp-hr">'+(streams[t.id]?hrSvg(streams[t.id]):'<p class="zp-note">Загружаю пульс…</p>')+'</div>':'')+'</div>'}).join(''):'<p class="zp-note">Пока пусто. Синхронизируй часы в Zepp — через несколько минут тренировка появится в intervals.icu и здесь.</p>')+'</div>'+
@@ -133,7 +129,7 @@ var mT=null;document.addEventListener('input',function(e){var t=e.target;if(!t.m
 window.WODZEPP={state:function(){return ST},pull:pull,armor:armor};
 function boot(){load().then(function(){mount();paint();pull(false)});
   new MutationObserver(function(){if(!document.getElementById('zpCard'))mount()}).observe(document.body,{childList:true,subtree:true});
-  setInterval(function(){if(document.visibilityState==='visible')pull(false)},20*60*1000);
+  setInterval(function(){if(document.visibilityState==='visible')pull(false)},15*60*1000);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pull(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,300)});else setTimeout(boot,300);
 })();

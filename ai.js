@@ -6,7 +6,7 @@
 'use strict';
 var LK='wod-ai-key';
 var BASE='https://generativelanguage.googleapis.com/v1beta/models/';
-var MODELS={quick:['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-flash-lite'],def:['gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite']};
+var MODELS={quick:['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-flash-lite'],def:['gemini-flash-lite-latest','gemini-2.5-flash-lite','gemini-flash-latest','gemini-2.5-flash']};
 function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function lsSet(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
 var cloudKey='';
