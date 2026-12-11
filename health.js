@@ -95,8 +95,10 @@ function html(){var today=ymd(new Date());
     '<p class="zp-note">Сон, пульс покоя, ВСР и тренировки с пульсом будут подтягиваться сюда каждое утро. Данные идут: часы → Zepp → intervals.icu → сюда.</p>'+
     '<div class="zp-row" style="align-items:center"><input class="zp-in" type="password" autocomplete="off" placeholder="API key из intervals.icu → Settings → Developer" data-zpkey style="flex:1;min-width:220px"><button class="zp-b hot" data-zpsave>Подключить</button></div>'+
     '<p class="zp-note">Ключ сохраняется только у тебя'+(window.WODSB&&WODSB.session&&WODSB.session()?' — в твоём аккаунте, синхронизируется между устройствами.':' — на этом устройстве.')+'</p></div>';
-  var a=armor(today),d=ST.days[today]||{},m=ST.manual[today]||{};
-  var y=ST.days[ymd(addDays(new Date(),-1))]||{};
+  var has=function(x){return x&&(x.sleepSecs||x.restingHR||x.hrv||x.steps)};var dd=today,lag=0;
+  if(!has(ST.days[today])){for(var b=1;b<=3;b++){var k=ymd(addDays(new Date(),-b));if(has(ST.days[k])){dd=k;lag=b;break}}}
+  var a=armor(dd),d=ST.days[dd]||{},m=ST.manual[today]||{};
+  var y=ST.days[ymd(addDays(new Date(dd),-1))]||{};
   var tiles=[
     {k:'Сон',v:d.sleepSecs?hm(d.sleepSecs):'—',i:d.sleepScore?'оценка '+d.sleepScore:(d.avgSleepingHR?'пульс во сне '+d.avgSleepingHR:''),c:d.sleepSecs?(d.sleepSecs>=7*3600?'ok':d.sleepSecs<6*3600?'hot':''):''},
     {k:'Пульс покоя',v:d.restingHR||'—',i:d.restingHR&&y.restingHR?(d.restingHR-y.restingHR>0?'+':'')+(d.restingHR-y.restingHR)+' к вчера':'уд/мин',c:''},
@@ -104,7 +106,7 @@ function html(){var today=ymd(new Date());
     {k:'Стресс',v:m.stress!=null?m.stress+'/10':'—',i:m.anx!=null?'тревога '+m.anx+'/10':'вносишь сам',c:m.stress>=7?'hot':''},
     {k:'Шаги',v:d.steps?d.steps.toLocaleString('ru-RU'):'—',i:'',c:''}];
   var acts=Object.keys(ST.acts).map(function(k){return ST.acts[k]}).sort(function(p,q){return (q.start||'').localeCompare(p.start||'')}).slice(0,5);
-  return '<div class="zp" id="zpCard"><div class="zp-top"><div><p class="zp-ey">Часы · Zepp · '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</p><h2 class="zp-h">Броня дня</h2></div>'+
+  return '<div class="zp" id="zpCard"><div class="zp-top"><div><p class="zp-ey">Часы · Zepp · '+new Date(dd).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+(lag?' · сегодняшние ещё не пришли':'')+'</p><h2 class="zp-h">Броня дня</h2></div>'+
     '<button class="zp-b" data-zppull>'+(busy?'Загружаю…':'Обновить')+'</button></div>'+
     '<div class="zp-main"><div class="zp-plate">'+plateSvg(a&&a.score)+'<div class="zp-score"><b>'+(a?a.score:'—')+'</b><span>ИЗ 100</span></div></div>'+
     '<div><p class="zp-verd">'+(a?esc(a.verdict):'Ждём данные с часов')+'</p><div class="zp-tiles">'+tiles.map(function(t){return '<div class="zp-t '+t.c+'"><small>'+t.k+'</small><b>'+esc(t.v)+'</b>'+(t.i?'<i>'+esc(t.i)+'</i>':'')+'</div>'}).join('')+'</div>'+
